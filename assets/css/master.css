@@ -1,0 +1,204 @@
+/* MasterNagios: 여러 원격 Nagios 통합 조회 화면 전용 스타일 */
+
+/* 수집 불가(stale): 정상처럼 보이면 안 되므로 회색 점선 + 흐리게 */
+.pill.pill-stale {
+    background: #e5e7eb;
+    color: #374151;
+    border: 1px dashed #6b7280;
+    font-weight: 700;
+    font-size: 10.5px;
+    padding: 1px 6px;
+    white-space: nowrap;
+}
+[data-theme="dark"] .pill.pill-stale { background: #374151; color: #e5e7eb; border-color: #9ca3af; }
+
+[data-status-accent="stale"] { --status-accent: #6b7280; }
+tr.mn-stale > td:not(:first-child),
+tr.mn-stale > td:first-child .mn-inst-name { opacity: .6; }
+tr.mn-stale .pill:not(.pill-stale),
+.mn-stale-card .pill-dot,
+.mn-stale-card .host-service-summary,
+.mn-stale-card .service-sub-item { filter: grayscale(1); }
+.mn-stale-card { background-image: repeating-linear-gradient(135deg, transparent 0 10px, rgba(107,114,128,.06) 10px 20px); }
+
+/* 수집 서버 · 고객사 칸 */
+.mn-inst { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; min-width: 110px; }
+.mn-inst-name { font-weight: 600; font-size: 12px; white-space: nowrap; }
+.mn-customer { font-size: 12px; color: var(--toss-text-sub); white-space: nowrap; }
+.mn-inst-tag { display: inline-flex; gap: 4px; align-items: center; flex-wrap: wrap; font-size: 11px; color: var(--toss-text-sub); }
+
+/* 필터 select */
+.mn-filter-select { height: 32px; font-size: 12px; padding: 0 8px; width: auto; max-width: 200px; border-radius: 8px; }
+
+/* 대시보드 상단 경고 · 수집 서버 상태 막대 */
+.mn-stale-banner {
+    display: flex; gap: 10px; align-items: flex-start;
+    margin-bottom: 14px; padding: 12px 16px; border-radius: 10px;
+    background: #f3f4f6; border: 1px solid #9ca3af; border-left: 5px solid #4b5563;
+    color: #1f2937; font-size: 13px; line-height: 1.5;
+}
+[data-theme="dark"] .mn-stale-banner { background: #1f2937; color: #e5e7eb; border-color: #6b7280; }
+.mn-stale-banner strong { font-weight: 800; }
+
+/* 원격 설정 편집은 지원하지 않으므로 하단 바의 '설정' 메뉴는 숨긴다 */
+#floatingSettings { display: none !important; }
+
+/* 원격 명령 결과 안내는 여러 줄일 수 있다 */
+.toast-message { white-space: pre-line; }
+
+/* 수집 서버 현황 화면 */
+.mn-srv-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(560px, 1fr)); gap: 16px; }
+.mn-srv-card { padding: 18px 20px; margin: 0; border-inline-start: 5px solid var(--status-ok, #16a34a); }
+.mn-srv-card[data-status-accent="critical"] { border-inline-start-color: var(--status-crit); }
+.mn-srv-card.is-warn { border-inline-start-color: var(--status-warn); }
+.mn-srv-card.is-stale { border-inline-start-color: #6b7280; background-image: repeating-linear-gradient(135deg, transparent 0 12px, rgba(107,114,128,.06) 12px 24px); }
+.mn-srv-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+.mn-srv-name { margin: 0; font-size: 18px; font-weight: 800; color: var(--toss-text-main); }
+.mn-srv-sub { font-size: 12px; color: var(--toss-text-sub); margin-top: 3px; }
+.mn-srv-state { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+    background: var(--status-ok-bg, #dcfce7); color: var(--status-ok, #15803d); }
+.is-warn .mn-srv-state { background: var(--status-warn-bg); color: var(--status-warn); }
+.is-stale .mn-srv-state { background: #e5e7eb; color: #374151; border: 1px dashed #6b7280; }
+.mn-srv-alert, .mn-srv-error, .mn-srv-warn { font-size: 12.5px; padding: 8px 12px; border-radius: 8px; margin-bottom: 10px; line-height: 1.5; word-break: break-word; }
+.mn-srv-alert { background: #f3f4f6; color: #374151; border: 1px solid #d1d5db; }
+.mn-srv-error { background: var(--status-crit-bg, #fef2f2); color: var(--status-crit, #b91c1c); }
+.mn-srv-warn { background: var(--status-warn-bg, #fffbeb); color: var(--status-warn, #b45309); }
+[data-theme="dark"] .mn-srv-alert { background: #1f2937; color: #e5e7eb; border-color: #4b5563; }
+.mn-srv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; }
+.mn-srv-grid > section:first-child { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: flex-start; }
+.mn-srv-grid > section:first-child h4 { flex-basis: 100%; }
+.mn-srv-grid > section:first-child .mn-srv-stats { margin-bottom: 0; }
+.mn-srv-grid h4 { margin: 0 0 8px; font-size: 12.5px; font-weight: 700; color: var(--toss-text-sub); display: flex; gap: 6px; align-items: center; }
+.mn-srv-stats { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.mn-srv-stat { display: inline-flex; flex-direction: column; align-items: flex-start; min-width: 58px; padding: 6px 9px; border-radius: 8px;
+    background: var(--toss-card-hover, #f8fafc); border: 1px solid var(--toss-border); }
+.mn-srv-stat-value { font-size: 16px; font-weight: 800; line-height: 1.2; color: var(--toss-text-main); }
+.mn-srv-stat-label { font-size: 10.5px; color: var(--toss-text-sub); }
+.mn-srv-stat.ok .mn-srv-stat-value { color: var(--status-ok); }
+.mn-srv-stat.warn .mn-srv-stat-value { color: var(--status-warn); }
+.mn-srv-stat.crit .mn-srv-stat-value { color: var(--status-crit); }
+.mn-srv-stat.unknown .mn-srv-stat-value { color: var(--status-unknown); }
+.is-stale .mn-srv-stat-value { color: var(--toss-text-sub) !important; }
+.mn-srv-kv { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; padding: 3px 0; border-bottom: 1px dashed var(--toss-border); }
+.mn-srv-kv > span:first-child { color: var(--toss-text-sub); white-space: nowrap; }
+.mn-srv-kv > span:last-child { text-align: right; }
+.mn-srv-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; margin-top: 14px; }
+@media (max-width: 1300px) { .mn-srv-list { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .mn-srv-list { grid-template-columns: 1fr; } .mn-srv-grid { grid-template-columns: 1fr; } }
+.mn-instance-segments .segment-btn .pill-stale { margin-left: 4px; }
+/* 대상 서버 select: 고른 상태면 강조해서 '전체가 아님'을 알 수 있게 */
+.mn-filter-select.is-active { border-color: var(--toss-blue, #3182f6); color: var(--toss-blue, #3182f6); font-weight: 600; }
+.mn-instance-select { max-width: 240px; }
+
+/* ── 개발판 표시 ── */
+.mn-dev-badge { display:inline-block; margin-left:4px; padding:1px 6px; border-radius:6px; font-size:10px; font-weight:700; vertical-align:middle; background:#f59e0b; color:#fff; letter-spacing:0; }
+
+/* ── Nagios 서버 색 칩 ── */
+.mn-chip { display:inline-flex; align-items:center; max-width:160px; padding:1px 8px; border-radius:999px; font-size:11px; font-weight:700; line-height:18px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; background:var(--chip); color:var(--chip-fg); vertical-align:middle; flex-shrink:0; }
+.mn-chip-sm { font-size:10px; line-height:15px; padding:0 6px; }
+.mn-inst { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 90px; }
+.mn-inst-note { font-size: 11px; color: var(--toss-text-sub); margin-top: 2px; white-space: nowrap; }
+
+/* ── 서버별 묶음 머리 행 (전체 이슈) ── */
+.toss-table tr.mn-group-row > td { background: var(--toss-card-hover, #f8fafc); padding: 8px 12px; border-top: 2px solid var(--toss-border, #e5e7eb); font-size: 12.5px; }
+.toss-table tr.mn-group-row > td > * { vertical-align: middle; }
+.mn-group-count { margin-left: 6px; font-weight: 700; color: var(--toss-text-main); }
+
+/* ── 개발판: 실제 알람 경고 ── */
+.mn-alarm-banner { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; padding:12px 16px; margin-bottom:16px; border-radius:12px; background:var(--status-crit-bg, #fee2e2); border:1px solid #fca5a5; }
+.mn-alarm-title { font-size:13px; color:var(--status-crit, #b91c1c); display:flex; align-items:center; gap:8px; white-space:nowrap; }
+.mn-alarm-dot { width:9px; height:9px; border-radius:50%; background:var(--status-crit, #dc2626); animation: mnPulse 1.6s ease-in-out infinite; }
+@keyframes mnPulse { 50% { opacity:.35; } }
+.mn-alarm-list { display:flex; flex-wrap:wrap; gap:6px; }
+.mn-alarm-item { display:inline-flex; align-items:center; gap:6px; padding:3px 10px 3px 3px; border-radius:999px; background:#fff; border:1px solid #fecaca; font-size:12px; color:var(--toss-text-main); cursor:pointer; }
+.mn-alarm-item:hover { border-color:#f87171; }
+[data-theme="dark"] .mn-alarm-item { background:var(--toss-card, #1f2937); }
+
+/* ── 개발판: 서버 매트릭스 ── */
+.mn-matrix { margin-top:16px; }
+.mn-matrix-table th, .mn-matrix-table td { white-space:nowrap; }
+.mn-matrix-table .mn-mx-num { text-align:right; font-variant-numeric:tabular-nums; }
+.mn-matrix-table td.is-zero { color:var(--toss-text-sub); opacity:.55; }
+.mn-mx-name { display:flex; align-items:center; gap:8px; }
+.mn-mx-btn { min-width:34px; padding:2px 8px; border-radius:8px; border:0; font-weight:700; font-size:12.5px; cursor:pointer; background:transparent; font-variant-numeric:tabular-nums; }
+.mn-mx-btn:hover { text-decoration:underline; }
+.mn-mx-btn.is-crit { color:var(--status-crit, #dc2626); background:var(--status-crit-bg, #fee2e2); }
+.mn-mx-btn.is-strong { font-size:14px; }
+.mn-mx-btn.is-warn { color:var(--status-warn, #b45309); background:var(--status-warn-bg, #fef3c7); }
+.mn-mx-btn.is-unknown { color:var(--status-unknown, #4338ca); background:var(--status-unknown-bg, #e0e7ff); }
+.mn-mx-btn.is-muted { color:var(--toss-text-sub, #6b7280); background:var(--toss-card-hover, #f3f4f6); font-weight:600; }
+.mn-mx-ok { color:var(--status-ok, #059669); font-weight:600; font-size:12px; }
+.mn-matrix-table tr.mn-stale td { opacity:.7; }
+
+/* ── 개발판: 호스트그룹 오버뷰 서버별 묶음 ── */
+.mn-hg-server { margin-bottom: 14px; border: 1px solid var(--toss-border, #e5e7eb); border-radius: 14px; background: var(--toss-card, #fff); }
+.mn-hg-server > .hostgroups-grid { padding: 0 14px 14px; }
+.mn-hg-server-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 12px 16px; cursor: pointer; list-style: none; user-select: none; }
+.mn-hg-server-head::-webkit-details-marker { display: none; }
+.mn-hg-caret { display: inline-block; transition: transform .15s; color: var(--toss-text-sub); font-size: 12px; }
+.mn-hg-server[open] > .mn-hg-server-head .mn-hg-caret { transform: rotate(90deg); }
+.mn-hg-server-name { font-size: 14px; }
+.mn-hg-server-stats { margin-left: auto; display: inline-flex; gap: 10px; align-items: center; font-size: 12px; color: var(--toss-text-sub); }
+.mn-hg-server.is-stale .mn-hg-server-head { opacity: .75; }
+.mn-chip-name { font-weight: 600; font-size: 12.5px; color: var(--toss-text-main); }
+.mn-mx-name { display:inline-flex; align-items:center; gap:6px; border:0; background:none; padding:0; cursor:pointer; text-align:left; }
+.mn-mx-name:hover .mn-chip { box-shadow: 0 0 0 2px rgba(0,0,0,.12); }
+.mn-hg-server-name { display:inline-flex; align-items:center; gap:6px; }
+.mn-hg-server-head .mn-chip { font-size: 12.5px; line-height: 20px; padding: 1px 10px; max-width: 260px; }
+
+/* ── 개발판: 알람 통계 ── */
+.mn-al-warn { padding: 10px 14px; margin-bottom: 14px; border-radius: 10px; font-size: 12.5px; background: var(--status-warn-bg, #fef3c7); border: 1px solid var(--status-warn-border, #fcd34d); color: var(--toss-text-main); display: grid; gap: 4px; }
+.mn-al-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.mn-al-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px; margin-bottom: 16px; }
+@media (max-width: 1200px) { .mn-al-grid { grid-template-columns: 1fr; } .mn-al-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.mn-al-grid > .toss-card { margin: 0; }
+.mn-al-bars { display: grid; gap: 4px; }
+.mn-al-bar-row { display: grid; grid-template-columns: 170px 1fr 64px; gap: 10px; align-items: center; padding: 5px 6px; border: 0; border-radius: 8px; background: none; cursor: pointer; text-align: left; color: inherit; font: inherit; }
+.mn-al-bar-row:hover:not(:disabled) { background: var(--toss-card-hover); }
+.mn-al-bar-row:disabled { cursor: default; opacity: .6; }
+.mn-al-bar-label { min-width: 0; overflow: hidden; }
+.mn-al-bar-track { height: 10px; border-radius: 4px; background: var(--toss-border-light, #eef1f5); overflow: hidden; }
+.mn-al-bar-fill { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--toss-blue, #3182f6); }
+.mn-al-bar-value { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; font-size: 12.5px; }
+.mn-al-cols { position: relative; }
+.mn-al-cols-max { position: absolute; top: -2px; right: 0; }
+.mn-al-cols-plot { display: flex; align-items: flex-end; gap: 2px; height: 150px; padding-top: 18px; border-bottom: 1px solid var(--toss-border); }
+.mn-al-col { position: relative; flex: 1 1 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; outline: none; cursor: default; }
+.mn-al-col-bar { width: 100%; max-width: 28px; min-height: 1px; border-radius: 4px 4px 0 0; background: var(--toss-blue, #3182f6); }
+.mn-al-col-bar.is-zero { background: transparent; }
+.mn-al-col:hover .mn-al-col-bar, .mn-al-col:focus .mn-al-col-bar { background: var(--toss-blue-hover, #1b64da); }
+.mn-al-col-label { position: absolute; bottom: -18px; font-size: 10.5px; color: var(--toss-text-sub); white-space: nowrap; }
+.mn-al-col-peak { position: absolute; top: -16px; font-size: 10.5px; font-weight: 700; color: var(--toss-text-main); white-space: nowrap; }
+.mn-al-cols + *, .toss-card-body > .mn-al-cols { margin-bottom: 18px; }
+.mn-al-tip { position: fixed; z-index: 3000; display: none; pointer-events: none; min-width: 150px; max-width: 280px; padding: 8px 10px; border-radius: 8px; font-size: 12px; background: var(--toss-card, #fff); color: var(--toss-text-main); border: 1px solid var(--toss-border); box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+.mn-al-tip-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.mn-al-table td { vertical-align: middle; }
+.mn-al-count { position: relative; min-width: 90px; text-align: right; padding: 2px 6px; }
+.mn-al-count-bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--status-crit-bg, #fee2e2); }
+.mn-al-count strong { position: relative; font-variant-numeric: tabular-nums; }
+.mn-al-kinds { display: flex; flex-wrap: wrap; gap: 3px; }
+.mn-al-kind { font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 6px; white-space: nowrap; }
+.mn-al-kind.is-critical { background: var(--status-crit-bg); color: var(--status-crit); }
+.mn-al-kind.is-warning { background: var(--status-warn-bg); color: var(--status-warn); }
+.mn-al-kind.is-unknown { background: var(--status-unknown-bg); color: var(--status-unknown); }
+.mn-al-range { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.mn-al-range input[type="date"] { height: 32px; width: auto; font-size: 12.5px; padding: 0 8px; }
+
+/* ── 성능: 호스트그룹 오버뷰는 카드가 수백 개(요소 수만 개)라 선택할 때마다 화면 전체를 다시 그려 느렸다.
+      화면 밖 그룹 카드는 그리지 않는다 (찾기 Ctrl+F·스크롤 높이는 브라우저가 유지). ── */
+.hostgroups-grid > .hostgroup-card { content-visibility: auto; contain-intrinsic-size: auto 420px; }
+/* 선택 시 액션바가 더 빨리 올라오게 (원래 0.25초) */
+.floating-action-bar { transition: transform .15s cubic-bezier(0.16, 1, 0.3, 1), opacity .15s ease !important; }
+
+/* 왼쪽 메뉴: 버튼(모니터링)과 링크(관리) 메뉴의 높이·모양을 관리 화면과 같게 */
+.sidebar .nav-item { line-height: 19px; }
+.sidebar a.nav-item { text-decoration: none; }
+
+/* 이벤트 로그: 읽지 못한 서버 안내 */
+.mn-log-warnings { padding: 8px 16px; background: var(--status-warn-bg, #fff7ed); color: var(--status-warn, #b45309); border-bottom: 1px solid var(--border-color, #e5e7eb); }
+.mn-log-table td:nth-child(4), .mn-log-table td:nth-child(5) { min-width: 96px; overflow-wrap: anywhere; }
+.mn-log-table td:nth-child(2) { max-width: 130px; }
+.mn-log-table .mn-chip { white-space: normal; text-align: center; }
+.mn-log-table td:nth-child(6) { white-space: nowrap; }
+.mn-log-table td:nth-child(7) { min-width: 220px; }
+.mn-log-cmd { font-size: 10.5px; white-space: normal; overflow-wrap: anywhere; }

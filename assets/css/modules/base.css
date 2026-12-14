@@ -1,0 +1,279 @@
+/* =========================================================================
+ * MODULE: base.css - Base typography, Badges, Buttons, Inputs & Controls
+ * ========================================================================= */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--toss-bg);
+    color: var(--toss-text-main);
+    line-height: 1.5;
+    font-size: 13.5px;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+/* Badges & Pills */
+.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 7px;
+    border-radius: var(--radius-full);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.pill-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: inline-block;
+}
+
+.pill-ok {
+    background: var(--status-ok-bg);
+    color: var(--status-ok);
+    border: 1px solid var(--status-ok-border);
+}
+.pill-ok .status-dot { background: var(--status-ok); }
+
+.pill-warn {
+    background: var(--status-warn-bg);
+    color: var(--status-warn);
+    border: 1px solid var(--status-warn-border);
+}
+.pill-warn .status-dot { background: var(--status-warn); }
+
+.pill-crit {
+    background: var(--status-crit-bg);
+    color: var(--status-crit);
+    border: 1px solid var(--status-crit-border);
+}
+.pill-crit .status-dot { background: var(--status-crit); }
+
+.pill-unknown {
+    background: var(--status-unknown-bg);
+    color: var(--status-unknown);
+    border: 1px solid var(--status-unknown-border);
+}
+.pill-unknown .status-dot { background: var(--status-unknown); }
+
+.pill-pending {
+    background: var(--status-pending-bg);
+    color: var(--status-pending);
+    border: 1px solid var(--status-pending-border);
+}
+.pill-pending .status-dot { background: var(--status-pending); }
+
+.pill-up {
+    background: var(--status-ok-bg, #ecfdf5);
+    color: var(--status-ok, #059669);
+    border: 1px solid var(--status-ok-border, #a7f3d0);
+}
+.pill-up .status-dot { background: #059669; }
+
+.pill-down {
+    background: var(--status-crit-bg, #fef2f2);
+    color: var(--status-crit, #dc2626);
+    border: 1px solid var(--status-crit-border, #fecaca);
+}
+.pill-down .status-dot { background: #dc2626; }
+
+.pill-unreachable {
+    background: var(--status-unknown-bg, #f5f3ff);
+    color: var(--status-unknown, #7c3aed);
+    border: 1px solid var(--status-unknown-border, #ddd6fe);
+}
+.pill-unreachable .status-dot { background: #7c3aed; }
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    padding: 7px 14px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+    white-space: nowrap;
+}
+
+.btn-primary {
+    background: var(--toss-blue);
+    color: #ffffff;
+}
+.btn-primary:hover {
+    background: var(--toss-blue-hover);
+}
+
+.btn-secondary {
+    background: var(--toss-card, #ffffff);
+    color: var(--toss-text-sub);
+    border-color: var(--toss-border);
+}
+.btn-secondary:hover {
+    background: var(--toss-card-hover, #f8fafc);
+    border-color: var(--toss-border, #cbd5e1);
+    color: var(--toss-text-main);
+}
+
+.btn-danger {
+    background: var(--status-crit-bg, #fee2e2);
+    color: var(--status-crit, #dc2626);
+    border-color: #fca5a5;
+}
+.btn-danger:hover {
+    background: #fecaca;
+}
+
+.btn-sm {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: var(--radius-xs);
+}
+
+/* Segmented Control (Toss Style) */
+.segmented-control {
+    display: inline-flex;
+    background: var(--toss-bg, #edf0f4);
+    border-radius: var(--radius-sm);
+    padding: 3px;
+    gap: 2px;
+    user-select: none;
+}
+
+.segment-btn {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    border: none;
+    background: transparent;
+    color: var(--toss-text-sub);
+    padding: 5px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+}
+
+.segment-btn:hover {
+    color: var(--toss-text-main);
+}
+
+.segment-btn.active {
+    background: var(--toss-card, #ffffff);
+    color: var(--toss-text-main);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* Custom Checkbox */
+.custom-checkbox {
+    appearance: none;
+    width: 15px;
+    height: 15px;
+    border: 1.5px solid var(--toss-border, #cbd5e1);
+    border-radius: 4px;
+    background: var(--toss-card, #ffffff);
+    cursor: pointer;
+    display: inline-grid;
+    place-content: center;
+    transition: all 0.15s ease;
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.custom-checkbox::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    transform: scale(0);
+    transition: transform 0.12s ease-in-out;
+    background: var(--toss-card, #ffffff);
+    border-radius: 1px;
+}
+
+.custom-checkbox:checked {
+    background: var(--toss-blue);
+    border-color: var(--toss-blue);
+}
+
+.custom-checkbox:checked::before {
+    transform: scale(1);
+}
+
+/* Text & Typography Helpers */
+.font-mono { font-family: var(--font-mono) !important; }
+.font-bold { font-weight: 700 !important; }
+.font-semibold { font-weight: 600 !important; }
+.text-sub { color: var(--toss-text-sub) !important; }
+.text-muted { color: var(--toss-text-muted) !important; }
+.truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Legacy / Utility Badges and Filter Buttons */
+.pill-count {
+    padding: 2px 7px;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: var(--radius-full, 9999px);
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.filter-pill-btn {
+    padding: 7px 14px;
+    border-radius: var(--radius-full, 9999px);
+    border: 1px solid var(--toss-border, #e5e8eb);
+    background: var(--toss-card, #ffffff);
+    color: var(--toss-text-sub, #6b7684);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.filter-pill-btn:hover {
+    border-color: var(--toss-border, #cbd5e1);
+    color: var(--toss-text-main, #191f28);
+}
+
+.filter-pill-btn.active {
+    background: var(--toss-blue, #3182f6);
+    color: white;
+    border-color: var(--toss-blue, #3182f6);
+}

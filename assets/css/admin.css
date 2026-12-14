@@ -1,0 +1,121 @@
+/* =========================================================================
+ * MasterNagios - 원격 서버 관리 화면 (기존 viewnagios 변수·컴포넌트 재사용)
+ * ========================================================================= */
+.admin-body {
+    background: var(--toss-bg);
+    color: var(--toss-text-main);
+    font-family: var(--font-sans);
+    margin: 0;
+}
+.admin-top-bar { position: sticky; top: 0; z-index: 10; }
+.admin-top-bar .top-bar-title { display: flex; align-items: baseline; gap: 14px; }
+.admin-back-link { font-size: 12.5px; color: var(--toss-blue-text); text-decoration: none; }
+.admin-main { padding: 20px 24px 40px; max-width: 1600px; margin: 0 auto; }
+.admin-notice {
+    margin-bottom: 16px; padding: 12px 16px; border-radius: var(--radius-md);
+    background: var(--status-warn-bg); border: 1px solid var(--status-warn-border);
+    color: var(--status-warn); font-size: 13px; font-weight: 600; line-height: 1.6;
+}
+.admin-collector-status { font-size: 12px; }
+.admin-empty { text-align: center; padding: 28px !important; }
+.admin-sub { font-size: 11.5px; margin-top: 3px; }
+.admin-url { font-size: 12px; word-break: break-all; }
+.admin-collect-cell { min-width: 230px; max-width: 360px; }
+.admin-error-text { color: var(--status-crit); font-size: 11.5px; margin-top: 4px; white-space: pre-line; word-break: break-word; }
+.admin-warn-text { color: var(--status-warn); font-size: 11.5px; margin-top: 4px; white-space: pre-line; word-break: break-word; }
+.admin-pill-stale { background: var(--status-pending-bg); color: var(--status-pending); border: 1px solid var(--status-pending-border); }
+.admin-actions { white-space: nowrap; }
+.admin-actions .btn + .btn { margin-left: 4px; }
+.admin-pre { white-space: pre-line; font-size: 12px; max-width: 520px; word-break: break-word; }
+.admin-audit-tools .modal-input { min-width: 240px; }
+.admin-pager { display: flex; gap: 10px; align-items: center; justify-content: center; padding: 12px; font-size: 12.5px; }
+.admin-pager:empty { display: none; }
+
+.admin-dialog {
+    border: none; border-radius: var(--radius-lg); padding: 24px;
+    width: min(640px, 94vw); background: var(--toss-card); color: var(--toss-text-main);
+    box-shadow: var(--shadow-lg);
+}
+.admin-dialog-wide { width: min(920px, 96vw); }
+.admin-dialog::backdrop { background: rgba(0, 0, 0, 0.4); }
+.admin-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; margin: 16px 0; }
+.admin-form-grid .modal-form-group { display: flex; flex-direction: column; gap: 6px; margin: 0; }
+.admin-form-grid small { font-size: 11.5px; }
+.admin-span-2 { grid-column: span 2; }
+.admin-check { display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; }
+.admin-dialog-actions { display: flex; gap: 8px; align-items: center; margin-top: 16px; }
+.admin-spacer { flex: 1; }
+.admin-test-result, .admin-form-error {
+    padding: 10px 12px; border-radius: var(--radius-sm); font-size: 12.5px; margin-top: 8px;
+    white-space: pre-line; word-break: break-word;
+}
+.admin-test-result.is-ok { background: var(--status-ok-bg); color: var(--status-ok); border: 1px solid var(--status-ok-border); }
+.admin-test-result.is-fail, .admin-form-error { background: var(--status-crit-bg); color: var(--status-crit); border: 1px solid var(--status-crit-border); }
+
+@media (max-width: 720px) {
+    .admin-form-grid { grid-template-columns: 1fr; }
+    .admin-span-2 { grid-column: auto; }
+}
+
+/* 통합 뷰어와 같은 왼쪽 메뉴를 쓰는 배치 */
+.admin-body .main-area .admin-main { max-width: none; margin: 0; width: 100%; box-sizing: border-box; }
+/* 링크(a)로 된 메뉴도 모니터링 화면의 버튼 메뉴와 같은 색·밑줄 없음 (색은 .nav-item / .nav-item.active 규칙을 그대로 쓴다) */
+.admin-body .sidebar a.nav-item { text-decoration: none; }
+/* button과 a의 줄 높이 차이(1px)로 화면을 오갈 때 메뉴가 밀리지 않게 */
+.sidebar .nav-item { line-height: 19px; }
+
+/* 체크박스 선택 · 하단 일괄 작업 바 */
+#instanceRows tr.admin-row { cursor: pointer; }
+#instanceRows tr.is-selected { background: var(--toss-blue-light, #eff6ff); }
+[data-theme="dark"] #instanceRows tr.is-selected { background: rgba(49, 130, 246, .15); }
+
+/* 원격 서버 추가·편집: viewnagios 설정 서랍처럼 오른쪽에서 나온다 */
+dialog.admin-drawer {
+    position: fixed; inset: 0 0 0 auto; margin: 0; padding: 0; border: none;
+    width: 560px; max-width: 94vw; height: 100vh; max-height: 100vh;
+    background: var(--toss-card); color: var(--toss-text-main);
+    box-shadow: -8px 0 32px rgba(0, 0, 0, 0.25);
+}
+dialog.admin-drawer[open] { animation: adminDrawerIn .25s cubic-bezier(0.16, 1, 0.3, 1); }
+dialog.admin-drawer::backdrop { background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(2px); }
+@keyframes adminDrawerIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+.admin-drawer form { display: flex; flex-direction: column; height: 100%; }
+.admin-drawer-header {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 18px 24px; border-bottom: 1px solid var(--toss-border); flex-shrink: 0;
+}
+.admin-drawer .drawer-title { margin: 0; font-size: 17px; font-weight: 700; }
+.admin-drawer-sub { font-size: 13px; color: var(--toss-text-sub); margin-top: 4px; }
+.admin-drawer-close {
+    background: transparent; border: none; font-size: 26px; line-height: 1; cursor: pointer;
+    color: var(--toss-text-sub); padding: 4px 8px; border-radius: 8px;
+}
+.admin-drawer-close:hover { background: var(--toss-card-hover, #f2f4f6); color: var(--toss-text-main); }
+.admin-drawer-body { flex: 1; overflow-y: auto; padding: 20px 24px; }
+.admin-drawer-section { margin-bottom: 22px; }
+.admin-drawer-section h4 {
+    margin: 0 0 12px; font-size: 13px; font-weight: 700; color: var(--toss-text-sub);
+    padding-bottom: 6px; border-bottom: 1px solid var(--toss-border);
+}
+.admin-drawer-section .modal-form-group { display: flex; flex-direction: column; gap: 6px; margin: 0 0 14px; }
+.admin-drawer-section small { font-size: 11.5px; }
+.admin-drawer-section .admin-check { margin-bottom: 10px; }
+.admin-drawer-footer {
+    display: flex; gap: 8px; align-items: center; padding: 14px 24px;
+    border-top: 1px solid var(--toss-border); flex-shrink: 0; background: var(--toss-card);
+}
+.admin-drawer-footer .btn-danger-soft { background: var(--status-crit-bg); color: var(--status-crit); border: 1px solid var(--status-crit-border); }
+.admin-source-tag { display: inline-block; font-size: 10.5px; padding: 0 6px; border-radius: 6px; margin-left: 4px;
+    background: var(--status-pending-bg); color: var(--status-pending); border: 1px solid var(--status-pending-border); }
+
+.mn-dev-badge { display:inline-block; margin-left:4px; padding:1px 6px; border-radius:6px; font-size:10px; font-weight:700; vertical-align:middle; background:#f59e0b; color:#fff; }
+
+/* ── Nagios 서버 색 칩 (개발판) ── */
+.mn-chip { display:inline-flex; align-items:center; max-width:160px; padding:1px 8px; border-radius:999px; font-size:11px; font-weight:700; line-height:18px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; background:var(--chip); color:var(--chip-fg); vertical-align:middle; }
+.admin-chip-row { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+.admin-swatch { width:24px; height:24px; border-radius:50%; border:2px solid transparent; background:var(--sw); cursor:pointer; padding:0; box-shadow:0 0 0 1px rgba(0,0,0,.08) inset; }
+.admin-swatch[aria-pressed="true"] { border-color:var(--toss-text-main, #111827); box-shadow:0 0 0 2px var(--toss-card, #fff) inset; }
+.admin-swatch-auto { width:auto; padding:0 10px; border-radius:12px; background:var(--toss-card-hover, #f3f4f6); font-size:11px; color:var(--toss-text-main, #374151); border:2px solid var(--toss-border, transparent); }
+.admin-color-input { width:32px; height:26px; padding:0; border:1px solid var(--toss-border, #d1d5db); border-radius:6px; background:none; cursor:pointer; }
+.admin-chip-preview { margin-top:8px; display:flex; gap:8px; align-items:center; font-size:12px; color:var(--toss-text-sub, #6b7280); }
+.mn-chip-name { font-weight: 600; }

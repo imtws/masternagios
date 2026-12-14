@@ -1,0 +1,246 @@
+/* =========================================================================
+ * MODULE: drawers.css - Slide-in Configuration Drawer
+ * ========================================================================= */
+.drawer-overlay {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    background: rgba(0, 0, 0, 0.45) !important;
+    backdrop-filter: blur(2px) !important;
+    z-index: 100050 !important;
+    display: none !important;
+    justify-content: flex-end !important;
+}
+
+.drawer-overlay.show {
+    display: flex !important;
+    animation: drawerFadeIn 0.2s ease-out;
+}
+
+@keyframes drawerFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.drawer-panel,
+.drawer-content {
+    background: var(--toss-card, #ffffff) !important;
+    width: 680px !important;
+    max-width: 92vw !important;
+    height: 100vh !important;
+    display: flex !important;
+    flex-direction: column !important;
+    box-shadow: -8px 0 32px rgba(0, 0, 0, 0.25) !important;
+    position: relative !important;
+    z-index: 100051 !important;
+    animation: drawerSlideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes drawerSlideIn {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+}
+
+.drawer-header {
+    padding: 18px 24px !important;
+    border-bottom: 1px solid var(--toss-border, #e5e8eb) !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    background: var(--toss-card, #ffffff) !important;
+    flex-shrink: 0 !important;
+}
+
+.drawer-title-area {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+}
+
+.drawer-title {
+    font-size: 17px !important;
+    font-weight: 700 !important;
+    color: var(--toss-text-main, #191f28) !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+.drawer-subtitle {
+    font-size: 13px !important;
+    color: var(--toss-text-sub, #4e5968) !important;
+}
+
+.drawer-close-btn {
+    background: transparent !important;
+    border: none !important;
+    cursor: pointer !important;
+    padding: 6px !important;
+    border-radius: 8px !important;
+    color: var(--toss-text-sub, #64748b) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: all 0.15s ease !important;
+}
+
+.drawer-close-btn:hover {
+    background: var(--toss-bg, #f1f5f9) !important;
+    color: var(--toss-text-main, #191f28) !important;
+}
+
+.drawer-body {
+    flex: 1 !important;
+    overflow-y: auto !important;
+    padding: 24px !important;
+    background: var(--toss-card, #ffffff) !important;
+}
+
+.drawer-footer {
+    padding: 16px 24px !important;
+    border-top: 1px solid var(--toss-border, #e5e8eb) !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+    gap: 10px !important;
+    background: var(--toss-card-hover, #fafbfc) !important;
+    flex-shrink: 0 !important;
+}
+
+.drawer-section {
+    margin-bottom: 22px !important;
+}
+
+.drawer-section-title {
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    color: var(--toss-text-main, #191f28) !important;
+    margin-bottom: 10px !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+}
+
+.drawer-tag-container {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    margin-bottom: 10px !important;
+    min-height: 32px !important;
+}
+
+.drawer-tag {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    background: var(--toss-blue-light, #eff6ff) !important;
+    color: var(--toss-blue-text, #1d4ed8) !important;
+    border: 1px solid var(--toss-blue-light, #bfdbfe) !important;
+    border-radius: 6px !important;
+    padding: 4px 10px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+}
+
+.drawer-tag-remove {
+    cursor: pointer !important;
+    font-size: 14px !important;
+    line-height: 1 !important;
+    opacity: 0.7 !important;
+    transition: opacity 0.15s !important;
+}
+
+.drawer-tag-remove:hover {
+    opacity: 1 !important;
+}
+
+.drawer-svc-table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-size: 12.5px !important;
+    margin-top: 8px !important;
+    background: var(--toss-card, #ffffff) !important;
+}
+
+.drawer-svc-table th {
+    background: var(--toss-card-hover, #f8fafc) !important;
+    padding: 10px 12px !important;
+    text-align: left !important;
+    border-bottom: 1px solid var(--toss-border, #e5e8eb) !important;
+    color: var(--toss-text-sub, #4e5968) !important;
+    font-weight: 600 !important;
+}
+
+.drawer-svc-table td {
+    padding: 10px 12px !important;
+    border-bottom: 1px solid var(--toss-border-light, #f1f5f9) !important;
+    vertical-align: middle !important;
+}
+
+/* Slide-over Right Sheet */
+.side-sheet-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(2px);
+    z-index: 1500;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+.side-sheet-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.side-sheet-panel {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 680px;
+    max-width: 92vw;
+    background: var(--toss-card, #ffffff);
+    box-shadow: -8px 0 32px rgba(0, 0, 0, 0.25);
+    z-index: 1510;
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+}
+
+.side-sheet-panel.show {
+    transform: translateX(0);
+}
+
+.side-sheet-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--toss-border, #e5e8eb);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.side-sheet-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--toss-text-main, #191f28);
+}
+
+.side-sheet-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+}
+
+.side-sheet-footer {
+    padding: 16px 24px;
+    border-top: 1px solid var(--toss-border, #e5e8eb);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    background: var(--toss-card-hover, #fafbfc);
+}

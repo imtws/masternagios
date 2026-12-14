@@ -1,0 +1,2 @@
+firebase/php-jwt v7.3.0 (https://github.com/googleapis/php-jwt, 80013d089d8de1b69c8cf4b495d44c11738d8ef3)
+src/의 파일을 고치지 않고 그대로 넣었다. CachedKeySet.php는 PSR 라이브러리가 필요해 뺐다 (JWKS 캐시는 app/Core/SsoClient.php).

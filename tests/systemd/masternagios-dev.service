@@ -1,0 +1,19 @@
+# 개발 서버 자동 기동 (운영용 아님. 운영은 Apache/PHP-FPM + cron, README 참고)
+#   뷰어·관리 화면  :8080   모의 Nagios :8081
+# 설치: cp tests/systemd/masternagios-dev.* /etc/systemd/system/ && systemctl daemon-reload
+#       systemctl enable --now masternagios-dev.service masternagios-collect.timer
+[Unit]
+Description=MasterNagios dev server (viewer/admin :8080, mock nagios :8081)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/masternagios
+ExecStart=/opt/masternagios/tests/dev-server.sh serve
+Restart=always
+RestartSec=3
+KillMode=control-group
+
+[Install]
+WantedBy=multi-user.target

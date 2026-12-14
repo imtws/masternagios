@@ -1,0 +1,128 @@
+/* =========================================================================
+ * MODULE: variables.css - Toss Design System Variables & Core Resets
+ * ========================================================================= */
+:root {
+    --toss-bg: #f2f4f6;
+    --toss-card: #ffffff;
+    --toss-card-hover: #f9fafb;
+    --toss-border: #e5e8eb;
+    --toss-border-light: #f2f4f6;
+    --toss-border-focus: #3182f6;
+
+    --toss-text-main: #191f28;
+    --toss-text-sub: #4e5968;
+    --toss-text-muted: #8b95a1;
+    --toss-text-disabled: #b0b8c1;
+
+    --toss-blue: #3182f6;
+    --toss-blue-hover: #1b64da;
+    --toss-blue-light: #e8f3ff;
+    --toss-blue-text: #1b64da;
+
+    --status-ok: #059669;
+    --status-ok-bg: #ecfdf5;
+    --status-ok-border: #a7f3d0;
+
+    --status-warn: #d97706;
+    --status-warn-bg: #fffbeb;
+    --status-warn-border: #fde68a;
+
+    --status-crit: #dc2626;
+    --status-crit-bg: #fef2f2;
+    --status-crit-border: #fecaca;
+
+    --status-unknown: #7c3aed;
+    --status-unknown-bg: #f5f3ff;
+    --status-unknown-border: #ddd6fe;
+
+    --status-pending: #475569;
+    --status-pending-bg: #f1f5f9;
+    --status-pending-border: #cbd5e1;
+
+    --radius-xs: 4px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+    --radius-full: 9999px;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.08);
+    --shadow-toast: 0 8px 20px rgba(0, 0, 0, 0.12);
+
+    --sidebar-width: 220px;
+    --top-header-height: 56px;
+
+    --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', Menlo, Monaco, Consolas, monospace;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: #d1d5db;
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #9ca3af;
+}
+
+/* SVG Line Icons */
+.svg-icon {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+    vertical-align: middle;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --toss-bg: #11161e;
+    --toss-card: #1a222e;
+    --toss-card-hover: #222d3c;
+    --toss-border: #39475b;
+    --toss-border-light: #2c384a;
+    --toss-border-focus: #79afff;
+    --toss-text-main: #edf2fa;
+    --toss-text-sub: #c0cddd;
+    --toss-text-muted: #a4b2c5;
+    --toss-text-disabled: #8290a2;
+    --toss-blue: #2568cf;
+    --toss-blue-hover: #1d56b3;
+    --toss-blue-light: #233e60;
+    --toss-blue-text: #9bc5ff;
+    --status-ok: #62e0aa;
+    --status-ok-bg: #15382e;
+    --status-ok-border: #356956;
+    --status-warn: #ffd081;
+    --status-warn-bg: #40301c;
+    --status-warn-border: #785425;
+    --status-crit: #ffa0aa;
+    --status-crit-bg: #45262f;
+    --status-crit-border: #814450;
+    --status-unknown: #d4bbff;
+    --status-unknown-bg: #352a50;
+    --status-unknown-border: #69548c;
+    --status-pending: #c0cada;
+    --status-pending-bg: #293548;
+    --status-pending-border: #536278;
+}
+
+.theme-toggle { justify-content: center; }
+.theme-toggle .theme-sun, [data-theme="dark"] .theme-toggle .theme-moon { display: none; }
+[data-theme="dark"] .theme-toggle .theme-sun { display: inline-block; }
+[data-theme="dark"] ::-webkit-scrollbar-thumb { background: #526078; }
+[data-theme="dark"] ::-webkit-scrollbar-thumb:hover { background: #6e819a; }

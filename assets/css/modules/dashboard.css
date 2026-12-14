@@ -1,0 +1,120 @@
+/* =========================================================================
+ * MODULE: dashboard.css - Dashboard Tactical Metrics, Badges & Daemon Status
+ * ========================================================================= */
+
+/* Metric / Stat Cards Grid */
+.stats-grid,
+.tactical-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+    align-items: stretch;
+}
+
+@media (min-width: 1300px) {
+    .stats-grid,
+    .tactical-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+}
+
+.stat-card {
+    background: var(--toss-card, #ffffff);
+    border-radius: var(--radius-lg, 16px);
+    padding: 18px 20px 16px 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    border: 1px solid var(--toss-border, #e5e8eb);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 145px;
+    box-sizing: border-box;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.stat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--toss-text-sub, #4e5968);
+    margin-bottom: 6px;
+}
+
+.stat-value {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--toss-text-main, #191f28);
+    line-height: 1.2;
+    margin-bottom: 8px;
+}
+
+/* Stat Breakdown Vertical (Left-aligned badges) */
+.stat-breakdown-vertical {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: auto;
+}
+
+.stat-breakdown-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.stat-breakdown-row .pill,
+.stat-breakdown-row .pill-dot {
+    font-size: 11px;
+    padding: 2px 7px;
+    line-height: 1.25;
+}
+
+.notification-schedule { margin-bottom: 16px; }
+.notification-calendar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+.notification-calendar-nav { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; }
+.notification-calendar-nav strong { min-width: 95px; text-align: center; font-variant-numeric: tabular-nums; }
+.notification-calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; }
+.notification-calendar-grid > button { min-height: 42px; padding: 4px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: inherit; cursor: pointer; font-variant-numeric: tabular-nums; }
+.notification-calendar-grid > button:hover { background: var(--toss-blue-light, #eff6ff); }
+.notification-calendar-grid > button[aria-current="date"] { border-color: var(--toss-blue); }
+.notification-calendar-grid > button[aria-pressed="true"] { background: var(--toss-blue-light, #eff6ff); color: var(--toss-blue-text, #1753a8); font-weight: 700; }
+.notification-calendar-grid > button { display: grid; align-content: start; gap: 3px; min-width: 0; }
+.notification-calendar-date { line-height: 1.5; }
+.notification-calendar-job { display: block; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding: 2px 4px; border-radius: 4px; background: var(--toss-blue-light, #eff6ff); color: var(--toss-blue-text, #1753a8); text-align: left; font-size: 10px; line-height: 1.35; }
+.notification-calendar-period { background: var(--status-unknown-bg, #f0edff); color: #5237a0; }
+.daemon-uptime { color: #334155; }
+[data-theme="dark"] .notification-calendar-period { color: var(--status-unknown); }
+[data-theme="dark"] .notification-period { border-color: var(--toss-border); }
+[data-theme="dark"] .notification-period small,
+[data-theme="dark"] .notification-period-rules dt { color: var(--toss-text-sub); }
+[data-theme="dark"] .daemon-uptime { color: var(--toss-text-main); }
+.notification-calendar-agenda { min-width: 0; padding: 12px; border-radius: 10px; background: var(--toss-bg, #f7f8fa); overflow-wrap: anywhere; }
+.notification-calendar-agenda ul, .notification-period-targets ul { list-style: none; padding: 0; max-height: 260px; overflow: auto; }
+.notification-calendar-agenda li { display: grid; gap: 3px; padding: 8px 0; border-bottom: 1px solid var(--toss-border-light); font-size: 12px; }
+.notification-periods { border-top: 1px solid var(--toss-border-light); margin-top: 16px; padding-top: 14px; }
+.notification-period-title { display: flex; align-items: center; gap: 8px; }
+.notification-period { background: var(--toss-card, #fff); border: 1px solid var(--toss-border-light); border-radius: 8px; padding: 8px 10px; margin-top: 6px; }
+.notification-periods summary { cursor: pointer; }
+.notification-period-row { display: inline-flex; width: calc(100% - 16px); align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; vertical-align: top; }
+.notification-period-row strong + span { margin-left: 6px; }
+.notification-period-row small { display: block; margin-top: 3px; }
+.notification-period-hours { font-size: 12px; font-weight: 600; color: var(--toss-text-main); }
+.notification-period-rules { display: grid; grid-template-columns: minmax(30px, max-content) 1fr; gap: 5px 12px; font-size: 12px; }
+.notification-period-rules dd { margin: 0; overflow-wrap: anywhere; }
+.notification-period-targets { margin: 8px 0; font-size: 12px; }
+@media (max-width: 800px) { .notification-calendar { grid-template-columns: 1fr; gap: 12px; } }
+
+.notification-calendar-downtime { background: var(--status-warn-bg, #fff0d9); color: var(--status-warn, #8a4900); font-weight: 700; }
+
+.notification-downtime-list { margin-top: 8px; padding: 8px 10px; border: 1px solid var(--toss-border-light); border-radius: 8px; background: var(--toss-card, #fff); }
+.notification-downtime-list summary { cursor: pointer; font-size: 13px; font-weight: 700; }
+.schedule-target-link { justify-self: start; text-align: left; overflow-wrap: anywhere; }
+
